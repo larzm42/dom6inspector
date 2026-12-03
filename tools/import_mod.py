@@ -30,6 +30,7 @@ Requires Pillow:  pip install pillow
 import argparse
 import collections
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -101,7 +102,11 @@ def write_file(src, dst, force, stats, label):
 
 
 def update_index(index_path, destination, dms, dry):
-    """Add <li><a href> entries for the imported .dm files."""
+    """Ensure the index file lists the imported .dm files, well-formed.
+
+    Preserves existing entries and always writes a complete, well-structured
+    file: <html><body> with a <ul> inside, each mod as an <li> within it.
+    """
     hrefs = []
     for dm in dms:
         href = os.path.relpath(os.path.join(destination, dm), 'mods')
@@ -113,26 +118,20 @@ def update_index(index_path, destination, dms, dry):
         for href, label in hrefs:
             print('  would add index entry: %s' % href)
         return
-    if os.path.exists(index_path):
-        html = open(index_path).read()
-    else:
-        html = '<html>\n<body>\n <ul>\n </ul>\n</body></html>\n'
-    lines = html.splitlines(True)
+    html = open(index_path).read() if os.path.exists(index_path) else ''
+    entries = re.findall(r'<li><a href="([^"]+)">([^<]*)</a></li>', html)
     added = 0
     for href, label in hrefs:
-        if ('href="%s"' % href) in html:
+        if any(e[0] == href for e in entries):
             print('  index entry already present: %s' % href)
             continue
-        entry = '  <li><a href="%s">%s</a></li>\n' % (href, label)
-        for i, line in enumerate(lines):
-            if line.strip() == '</ul>':
-                lines.insert(i, entry)
-                break
-        else:
-            lines.append(entry)
-        html = ''.join(lines)
+        entries.append((href, label))
         added += 1
-    open(index_path, 'w').write(html)
+    lines = ['<html>', '<body>', ' <ul>']
+    for href, label in entries:
+        lines.append('  <li><a href="%s">%s</a></li>' % (href, label))
+    lines += [' </ul>', '</body></html>']
+    open(index_path, 'w').write('\n'.join(lines) + '\n')
     print('  index entries added to %s: %d' % (index_path, added))
 
 
