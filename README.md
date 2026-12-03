@@ -21,6 +21,17 @@ Save the url of the 'permalink' button for a reloadable reference (the mod data 
 
 Local mod files do not support custom unit pics. If you want a mod uploaded to the server for public consumption post here or send me a message.
 
+### Importing a mod with sprites ###
+When running the mod inspector locally, one can have a mod appear on the Select Mods page, and show its custom sprites, by running the import_mod script
+
+    python3 tools/import_mod.py --source [folder or .zip that includes the mod]
+
+Or if you are importing a newer version of a mod already imported, you can add --force to regenerate all the sprites that are included in the new version rather than just the ones that do not already exist
+
+    python3 tools/import_mod.py --source [folder or .zip that includes the mod] --force
+
+This will convert sprites to a .png format with alpha (instead of the Dominions standard of using black for full alpha and magenta for partial alpha) and import them into the mods folder. It will also import the .dm file and generate an entry in the mods/index.html to enable the .dm file to be selected on the Select mods screen.
+
 #### Why is this wrong / missing / broken?
 Probably a bug or incorrect data. The mod inspector is under development.. problems are expected and feedback appreciated. Please post [here](https://steamcommunity.com/app/2511500/discussions/0/4132682727131370992/).
 
