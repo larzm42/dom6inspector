@@ -1,0 +1,23 @@
+{
+  "name": "dom6inspector",
+  "version": "1.0.0",
+  "description": "An online reference for Illwinter's strategy game [Dominions 6](http://www.illwinter.com/dom6). This tool lists all of the Units, Spells, Items, Sites, Mercenaries, Events, Weapons and Armour in the game. All of the relevant statistics for each of these items is also listed. It's also possible to load game mods to see how they effects these objects.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ledubenjamin223/dom6inspector.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ledubenjamin223/dom6inspector/issues"
+  },
+  "homepage": "https://github.com/ledubenjamin223/dom6inspector#readme",
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}
